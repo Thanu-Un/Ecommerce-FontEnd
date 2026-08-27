@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Tailwind CSS Project</title>
+
+    <link href="output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!--Start of  header section -->
+    <header class="border-b border-gray-200">
+      <div class="container mx-auto py-3 flex items-center justify-between">
+        <!-- logo -->
+        <a href="#" class="text-3xl font-bold tracking-widest text-gray-800">
+          <img src="../image/logoRaf.png" class="w-32" alt="" />
+        </a>
+
+        <div class="flex max-w-lg items-center relative">
+          <span class="absolute text-lg text-gray-700">
+            <i class="fas fa-search"></i>
+          </span>
+          <input
+            type="text"
+            placeholder="search"
+            class="w-full px-9 py-2 border border-red-300 border-r-0 focus:outline-none rounded"
+          />
+          <button
+            class="px-6 py-2 bg-red-500 text-white font-semibold rounded hover:bg-red-600 transition duration-150"
+          >
+            Search
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-6 gap-3">
+          <a
+            href="#"
+            class="text-gray-600 hover:text-red-500 flex flex-col items-center relative"
+          >
+            <div class="text-2xl">
+              <i class="fa fa-heart"></i>
+            </div>
+
+            <span class="text-xs">Wish List</span>
+            <span
+              class="absolute top-0 right-0 bg-red-500 w-5 h-5 text-white text-xs rounded-full flex items-center justify-center ring-white"
+              >8</span
+            >
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-red-500 flex flex-col items-center relative"
+          >
+            <div class="text-2xl">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <span class="text-xs">Card</span>
+            <span
+              class="absolute top-0 right-0 bg-red-500 w-5 h-5 text-white text-xs rounded-full flex items-center justify-center ring-white"
+              >8</span
+            >
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-red-500 flex flex-col items-center relative"
+          >
+            <div class="text-2xl">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <span class="text-xs">Account</span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- End of header section -->
+
+    <!-- Start of Navbar section -->
+
+    <nav class="bg-amber-950">
+      <div class="container mx-auto flex items-center">
+        <!-- category -->
+        <div
+          class="bg-red-600 text-white px-6 py-4 cursor-pointer relative group"
+        >
+          <span><i class="fa-solid fa-bars"></i></span>
+          <span>All categories</span>
+          <!--   sub category -->
+
+          <div
+            class="absolute w-full bg-white left-0 top-full shadow-md py-3 hidden group-hover:block"
+          >
+            <a
+              href=""
+              class="text-pink-300 flex items-center justify-center gap-3 px-6 py-2"
+            >
+              <span class="object-contain"
+                ><i class="fa-solid fa-shoe-prints"></i
+              ></span>
+              <span class="text-blue-300 ml-6">Shoes</span>
+            </a>
+            <a
+              href=""
+              class="text-pink-300 flex items-center justify-center gap-3 px-6 py-2"
+            >
+              <span class="object-contain"
+                ><i class="fa-solid fa-person"></i
+              ></span>
+              <span class="text-blue-300 ml-6">Man</span>
+            </a>
+            <a
+              href=""
+              class="text-pink-300 flex items-center justify-center gap-3 px-6 py-2"
+            >
+              <span class="object-contain"
+                ><i class="fa-solid fa-person-dress"></i
+              ></span>
+              <span class="text-blue-300 ml-6">Woman</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- all list -->
+        <div class="flex items-center justify-between flex-grow pl-12">
+          <div class="flex items-center space-x-6 text-gray-300">
+            <a href="index.html" class="hover:text-white">Home</a>
+            <a href="shop.html" class="hover:text-white">Shop</a>
+            <a href="" class="hover:text-white">Page</a>
+            <a href="" class="hover:text-white">Contact</a>
+          </div>
+          <a href="" class="flex items-center text-gray-300 gap-3">
+            <span>
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <div>Call: +855 96 573 499 6</div>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <!-- End of Navbar section -->
+    <!-- start breakcump -->
+    <div class="container mx-auto flex items-center py-4 gap-2 cursor-pointer">
+      <a href="index.html" class="text-red-500 text-base">
+        <i class="fas fa-home"></i>
+      </a>
+      <span><i class="fa-solid fa-chevron-right"></i></span>
+      <span>Product View</span>
+    </div>
+    <!-- end breakcump -->
+
+    <!-- product view -->
+    <div class="container mx-auto grid grid-cols-2 gap-5 mb-10">
+      <!-- product image -->
+      <div>
+        <img src="../image/product.jpg" alt="" class="w-full" />
+        <span class="grid grid-cols-5 gap-3 mt-4">
+          <img
+            src="../image/product.jpg"
+            alt=""
+            class="w-full border cursor-pointer"
+          />
+          <img
+            src="../image/product.jpg"
+            alt=""
+            class="w-full border cursor-pointer"
+          />
+          <img
+            src="../image/product.jpg"
+            alt=""
+            class="w-full border cursor-pointer"
+          />
+          <img
+            src="../image/product.jpg"
+            alt=""
+            class="w-full border cursor-pointer"
+          />
+          <img
+            src="../image/product.jpg"
+            alt=""
+            class="w-full border cursor-pointer"
+          />
+        </span>
+      </div>
+      <!-- product content -->
+
+      <div>
+        <h3 class="text-3xl uppercase">men's adidas courtsmash</h3>
+        <!-- star -->
+        <div class="flex items-center gap-4 mt-3">
+          <span class="text-amber-300">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </span>
+          <span class="capitalize text-gray-500">50 REVIEW</span>
+        </div>
+
+        <!-- detail -->
+        <div class="mt-3">
+          <div class="flex gap-3 mb-2">
+            <span class="font-bold">Availibality:</span>
+            <span class="capitalize font-bold text-green-600">in stock</span>
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="font-bold">Brand:</span>
+            <span class="capitalize text-black">Bata</span>
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="font-bold">category:</span>
+            <span class="capitalize">Clothing</span>
+          </div>
+          <div class="flex gap-3 mb-2">
+            <span class="font-bold">SKU:</span>
+            <span class="capitalize">SHJ87KH</span>
+          </div>
+        </div>
+        <!-- price and text -->
+
+        <div>
+          <div>
+            <span class="text-gray-500 line-through">$5555</span>
+            <span class="font-bold text-red-600 text-xl">$16800.00</span>
+          </div>
+          <span class="mt-4"
+            >Lorem ipsum dolor sit amet consectetur adipisicing elit.<br />
+            temporibus rem debitis ducimus dignissimos?
+          </span>
+        </div>
+
+        <!-- size -->
+
+        <div class="mt-3">
+          <div class="text-gray-600">Size</div>
+          <div class="flex mt-2 gap-2">
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center"
+              >XS</a
+            >
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center w-6 h-auto"
+              >S</a
+            >
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center w-6 h-auto"
+              >M</a
+            >
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center w-6 h-auto"
+              >L</a
+            >
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center w-6 h-auto"
+              >XL</a
+            >
+          </div>
+        </div>
+        <!-- color -->
+        <div class="mt-3">
+          <div class="text-gray-600">Size</div>
+          <div class="flex mt-2 gap-2">
+            <a
+              href=""
+              class="bg-black rounded px-1 flex items-center justify-center w-6 h-6"
+            ></a>
+            <a
+              href=""
+              class="border bg-white rounded px-1 flex items-center justify-center w-6 h-6"
+            ></a>
+            <a
+              href=""
+              class="rounded bg-red-500 px-1 flex items-center justify-center w-6 h-6"
+            ></a>
+          </div>
+        </div>
+
+        <!-- quantity -->
+        <div class="mt-3">
+          <div class="text-gray-600">Size</div>
+          <div class="flex mt-2 gap">
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center w-6 h-6"
+              >-</a
+            >
+            <a
+              href=""
+              class="border border-black rounded px-1 flex items-center justify-center w-6 h-6"
+              >4</a
+            >
+            <a
+              href=""
+              class="border rounded border-black px-1 flex items-center justify-center w-6 h-6"
+              >+</a
+            >
+          </div>
+        </div>
+
+        <!-- cart -->
+        <div class="mt-10 flex gap-4">
+          <div
+            class="shadow bg-red-500 flex items-center justify-center gap-2 px-3 text-white max-w-44 py-2 rounded hover:bg-transparent hover:text-red-500 hover: border hover: border-black"
+          >
+            <span id=""><i class="fa-solid fa-cart-shopping"></i></span>
+            <span class="uppercase">add to cart</span>
+          </div>
+
+          <div
+            class="border border-red-500 gap-2 max-w-40 py-2 px-3 rounded shadow flex items-center justify-center"
+          >
+            <span class="text-red-500"><i class="fas fa-heart"></i></span>
+            <span class="uppercase"> wishlish</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end of product view -->
+
+    <!-- product view detail -->
+
+    <div class="container mx-auto mb-10">
+      <h1 class="uppercase font-bold text-xl border-b border-black">
+        Product Detail
+      </h1>
+      <div class="w-3/5 pt-6">
+        <div class="flex flex-col space-y-3">
+          <span>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure
+            delectus amet vitae, odit laboriosam accusantium quas soluta
+            laudantium illo molestias eligendi ipsam adipisci tempora, placeat
+            consectetur quos autem voluptas iste!</span
+          >
+          <span
+            >Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fugit
+            quaerat tenetur consequatur qui delectus error. Cumque, veniam
+            corrupti. Maxime similique accusantium reprehenderit enim eius
+            veritatis voluptatem suscipit blanditiis ex porro.</span
+          >
+          <span
+            >Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptas
+            officia veritatis illo in aspernatur minima delectus harum
+            reprehenderit, iusto numquam, sequi cumque eveniet earum est,
+            dignissimos officiis exercitationem nesciunt quisquam!</span
+          >
+        </div>
+
+        <table
+          class="table-auto border-collapse text-left w-full text-gray-600"
+        >
+          <tr>
+            <th class="py-2 px-4 border">Color</th>
+            <td class="py-2 px-4 border">Brow, Blue White</td>
+          </tr>
+          <tr>
+            <th class="py-2 px-4 border">Color</th>
+            <td class="py-2 px-4 border">Brow, Blue White</td>
+          </tr>
+          <tr>
+            <th class="py-2 px-4 border">Color</th>
+            <td class="py-2 px-4 border">Brow, Blue White</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <!-- product view detail  end-->
+
+    <!-- footer -->
+
+    <div class="container mb-5 grid grid-cols-4 mx-auto gap-3 bg-white">
+      <div class="col-span-1">
+        <div class="mb-2">
+          <img src="../image/logoRaf.png" class="w-33" alt="" />
+          <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Totam fuga
+            culpa atque molestias officia sed.
+          </p>
+          <span class="gap-2">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-linkedin"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="col-span-3">
+        <!-- product grid -->
+
+        <div class="grid grid-cols-4 gap-3 ml-auto">
+          <!-- single product -->
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- last footer -->
+    <div class="w-full bg-amber-900 flex items-center justify-center py-4">
+      <a href="" class="text-2xl text-white">@Thanutheb - All Right Reserved</a>
+    </div>
+    <!-- footer -->
+  </body>
+</html>

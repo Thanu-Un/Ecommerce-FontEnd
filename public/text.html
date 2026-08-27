@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="km">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ប្រព័ន្ធគ្រប់គ្រងពហុហាង</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font (best for general use) -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white shadow-lg p-4 sticky top-0 z-10">
+      <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-2xl font-bold">ប្រព័ន្ធគ្រប់គ្រងពហុហាង</h1>
+        <div class="text-sm rounded-full bg-indigo-600 px-3 py-1">
+          អ្នកប្រើប្រាស់: អ្នកគ្រប់គ្រង
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Sidebar - Store List -->
+      <aside
+        id="store-list-container"
+        class="w-64 bg-white shadow-xl overflow-y-auto p-4 flex-shrink-0 border-r border-gray-200"
+      >
+        <h2 class="text-xl font-semibold mb-4 text-indigo-700 border-b pb-2">
+          ជ្រើសរើសហាង (10+)
+        </h2>
+        <!-- Store List will be rendered here by JS -->
+      </aside>
+
+      <!-- Main Content - Dashboard -->
+      <main class="flex-1 overflow-y-auto p-6">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">
+          ផ្ទាំងគ្រប់គ្រងហាង
+        </h2>
+
+        <!-- Currently Selected Store Card -->
+        <div
+          id="selected-store-info"
+          class="bg-white p-6 rounded-xl shadow-md mb-8"
+        >
+          <p class="text-lg text-gray-500">
+            សូមជ្រើសរើសហាងណាមួយពីរបារចំហៀងដើម្បីចាប់ផ្តើមគ្រប់គ្រង។
+          </p>
+        </div>
+
+        <!-- Product Management Section -->
+        <div id="product-management-section" class="hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-semibold text-gray-700">បញ្ជីផលិតផល</h3>
+            <button
+              onclick="showProductModal('add')"
+              class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition duration-150 ease-in-out"
+            >
+              + បន្ថែមផលិតផលថ្មី
+            </button>
+          </div>
+
+          <!-- Product Table -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
+                    លេខកូដ
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
+                    ឈ្មោះផលិតផល
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
+                    តម្លៃ (USD)
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
+                    ក្នុងស្តុក
+                  </th>
+                  <th
+                    class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
+                    សកម្មភាព
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                id="product-table-body"
+                class="bg-white divide-y divide-gray-200"
+              >
+                <!-- Products will be rendered here by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal for Add/Edit Product -->
+    <div
+      id="product-modal"
+      class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg p-6">
+        <h3
+          id="modal-title"
+          class="text-2xl font-bold text-indigo-700 mb-4 border-b pb-2"
+        >
+          បន្ថែមផលិតផលថ្មី
+        </h3>
+        <form onsubmit="handleProductFormSubmit(event)">
+          <input type="hidden" id="product-id" />
+          <div class="mb-4">
+            <label
+              for="product-name"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >ឈ្មោះផលិតផល</label
+            >
+            <input
+              type="text"
+              id="product-name"
+              required
+              class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 p-2"
+            />
+          </div>
+          <div class="mb-4">
+            <label
+              for="product-price"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >តម្លៃ (USD)</label
+            >
+            <input
+              type="number"
+              id="product-price"
+              required
+              min="0.01"
+              step="0.01"
+              class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 p-2"
+            />
+          </div>
+          <div class="mb-6">
+            <label
+              for="product-stock"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >ចំនួនក្នុងស្តុក</label
+            >
+            <input
+              type="number"
+              id="product-stock"
+              required
+              min="0"
+              class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 p-2"
+            />
+          </div>
+
+          <div class="flex justify-end space-x-3">
+            <button
+              type="button"
+              onclick="hideProductModal()"
+              class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium py-2 px-4 rounded-lg transition duration-150"
+            >
+              បោះបង់
+            </button>
+            <button
+              type="submit"
+              id="modal-submit-btn"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition duration-150"
+            >
+              រក្សាទុក
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Custom Message Box (instead of alert) -->
+    <div
+      id="message-box"
+      class="fixed top-4 right-4 bg-blue-500 text-white p-3 rounded-lg shadow-xl hidden transition-opacity duration-300 opacity-0 z-50"
+    >
+      <!-- Messages will be displayed here -->
+    </div>
+
+    <script>
+      // --- Mock Data: 10+ Stores and Products ---
+
+      const mockStores = [
+        { id: 1, name: "ហាងលក់គ្រឿងអេឡិចត្រូនិកទំនើប", city: "ភ្នំពេញ" },
+        { id: 2, name: "ហាងលក់សម្លៀកបំពាក់ម៉ូដថ្មី", city: "សៀមរាប" },
+        { id: 3, name: "ហាងលក់សម្ភារៈផ្ទះបាយ", city: "បាត់ដំបង" },
+        { id: 4, name: "ហាងលក់គ្រឿងកីឡា", city: "កំពង់ចាម" },
+        { id: 5, name: "ហាងលក់សៀវភៅ និងសម្ភារៈសិក្សា", city: "កណ្តាល" },
+        { id: 6, name: "ហាងលក់ផលិតផលកសិកម្មធម្មជាតិ", city: "ព្រះសីហនុ" },
+        { id: 7, name: "ហាងលក់គ្រឿងសំអាង", city: "តាកែវ" },
+        { id: 8, name: "ហាងលក់គ្រឿងអលង្ការ", city: "កំពង់ធំ" },
+        { id: 9, name: "ហាងលក់ឧបករណ៍តន្ត្រី", city: "កំពត" },
+        { id: 10, name: "ហាងលក់សេវាកម្មទូរស័ព្ទ", city: "បន្ទាយមានជ័យ" },
+        { id: 11, name: "ហាងលក់អាហារសុខភាព", city: "ប៉ៃលិន" },
+        { id: 12, name: "ហាងលក់សិល្បៈនិងសិប្បកម្ម", city: "ស្វាយរៀង" },
+      ];
+
+      let mockProducts = {
+        1: [
+          { id: 101, name: "ទូរស័ព្ទឆ្លាតវៃ X10", price: 799.0, stock: 15 },
+          { id: 102, name: "កុំព្យូទ័រយួរដៃ Pro", price: 1250.5, stock: 8 },
+          { id: 103, name: "កាសស្តាប់ត្រចៀកឥតខ្សែ", price: 89.99, stock: 50 },
+        ],
+        2: [
+          { id: 201, name: "អាវយឺតបុរសប្រណិត", price: 25.0, stock: 120 },
+          { id: 202, name: "រ៉ូបនារីរដូវក្តៅ", price: 45.99, stock: 80 },
+        ],
+        3: [
+          { id: 301, name: "ឈុតឆ្នាំងដាំបាយ", price: 55.0, stock: 30 },
+          { id: 302, name: "ម៉ាស៊ីនក្រឡុកផ្លែឈើ", price: 75.0, stock: 20 },
+        ],
+        4: [{ id: 401, name: "បាល់ទាត់ផ្លូវការ", price: 30.0, stock: 60 }],
+        5: [{ id: 501, name: "សៀវភៅប្រលោមលោកខ្មែរ", price: 12.0, stock: 90 }],
+        6: [{ id: 601, name: "អង្ករសរីរាង្គ (5kg)", price: 10.0, stock: 150 }],
+        7: [{ id: 701, name: "ក្រែមការពារកម្តៅថ្ងៃ", price: 18.5, stock: 75 }],
+        8: [{ id: 801, name: "ចិញ្ចៀនពេជ្រតូច", price: 499.0, stock: 5 }],
+        9: [{ id: 901, name: "ហ្គីតា Acoustic", price: 180.0, stock: 10 }],
+        10: [
+          { id: 1001, name: "កាតបញ្ចូលទឹកប្រាក់ 10$", price: 10.0, stock: 500 },
+        ],
+        11: [
+          { id: 1101, name: "ទឹកផ្លែឈើច្របាច់ស្រស់", price: 3.5, stock: 100 },
+        ],
+        12: [{ id: 1201, name: "គំនូរទេសភាព", price: 95.0, stock: 12 }],
+      };
+
+      let currentStoreId = null;
+
+      // --- Utility Functions ---
+
+      /**
+       * Converts a number to Cambodian Riel format string.
+       * @param {number} amount
+       * @returns {string}
+       */
+      function formatUSD(amount) {
+        return `$${parseFloat(amount)
+          .toFixed(2)
+          .replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
+      }
+
+      /**
+       * Displays a temporary notification message.
+       * @param {string} message - The message to display.
+       * @param {string} type - 'success', 'error', or 'info'.
+       */
+      function showMessage(message, type = "info") {
+        const box = document.getElementById("message-box");
+        let bgColor = "bg-blue-500";
+        if (type === "success") bgColor = "bg-green-500";
+        if (type === "error") bgColor = "bg-red-500";
+
+        box.className = `fixed top-4 right-4 ${bgColor} text-white p-4 rounded-lg shadow-xl transition-opacity duration-300 z-50`;
+        box.innerHTML = message;
+
+        // Show and then hide
+        box.classList.remove("hidden", "opacity-0");
+        box.classList.add("opacity-100");
+
+        setTimeout(() => {
+          box.classList.remove("opacity-100");
+          box.classList.add("opacity-0");
+          setTimeout(() => box.classList.add("hidden"), 300);
+        }, 3000);
+      }
+
+      // --- Rendering Functions ---
+
+      /**
+       * Renders the list of stores in the sidebar.
+       */
+      function renderStoreList() {
+        const container = document.getElementById("store-list-container");
+        const listHtml = mockStores
+          .map(
+            (store) => `
+                <button
+                    onclick="selectStore(${store.id})"
+                    class="w-full text-left p-3 my-2 rounded-lg transition duration-150 ease-in-out ${
+                      currentStoreId === store.id
+                        ? "bg-indigo-100 text-indigo-700 font-semibold shadow"
+                        : "hover:bg-gray-100 text-gray-700"
+                    }"
+                >
+                    <p class="font-medium">${store.name}</p>
+                    <p class="text-xs text-gray-500">${store.city}</p>
+                </button>
+            `
+          )
+          .join("");
+        container.innerHTML = `<h2 class="text-xl font-semibold mb-4 text-indigo-700 border-b pb-2">ជ្រើសរើសហាង (12 ហាង)</h2>${listHtml}`;
+      }
+
+      /**
+       * Renders the product list for the selected store.
+       * @param {number} storeId - The ID of the store.
+       */
+      function renderProducts(storeId) {
+        const store = mockStores.find((s) => s.id === storeId);
+        const products = mockProducts[storeId] || [];
+        const productTableBody = document.getElementById("product-table-body");
+        const selectedStoreInfo = document.getElementById(
+          "selected-store-info"
+        );
+        const productSection = document.getElementById(
+          "product-management-section"
+        );
+
+        if (!store) {
+          selectedStoreInfo.innerHTML =
+            '<p class="text-lg text-red-500">រកមិនឃើញហាងទេ។</p>';
+          productSection.classList.add("hidden");
+          return;
+        }
+
+        // Update Selected Store Info Card
+        selectedStoreInfo.innerHTML = `
+                <h3 class="text-2xl font-bold text-indigo-700 mb-2">${store.name}</h3>
+                <p class="text-sm text-gray-600">ទីតាំង៖ ${store.city} | ចំនួនផលិតផល៖ ${products.length}</p>
+            `;
+        productSection.classList.remove("hidden");
+
+        // Render Product Rows
+        productTableBody.innerHTML = products
+          .map(
+            (product) => `
+                <tr class="hover:bg-gray-50 transition duration-100">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${
+                      product.id
+                    }</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${
+                      product.name
+                    }</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-mono">${formatUSD(
+                      product.price
+                    )}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${
+                      product.stock
+                    }</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2 text-center">
+                        <button onclick="showProductModal('edit', ${
+                          product.id
+                        })" class="text-indigo-600 hover:text-indigo-900 transition duration-150 transform hover:scale-105">
+                            កែប្រែ
+                        </button>
+                        <button onclick="deleteProduct(${
+                          product.id
+                        })" class="text-red-600 hover:text-red-900 transition duration-150 transform hover:scale-105">
+                            លុប
+                        </button>
+                    </td>
+                </tr>
+            `
+          )
+          .join("");
+
+        if (products.length === 0) {
+          productTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-gray-500 text-lg">
+                            មិនទាន់មានផលិតផលនៅក្នុងហាងនេះទេ។ សូមចុច 'បន្ថែមផលិតផលថ្មី' ដើម្បីចាប់ផ្តើម។
+                        </td>
+                    </tr>
+                `;
+        }
+      }
+
+      // --- State Management and Actions ---
+
+      /**
+       * Handles selecting a new store.
+       * @param {number} storeId - The ID of the store to select.
+       */
+      function selectStore(storeId) {
+        currentStoreId = storeId;
+        renderStoreList();
+        renderProducts(storeId);
+      }
+
+      /**
+       * Deletes a product (simulated).
+       * @param {number} productId - The ID of the product to delete.
+       */
+      function deleteProduct(productId) {
+        if (!currentStoreId) return;
+
+        const currentProducts = mockProducts[currentStoreId];
+        const productIndex = currentProducts.findIndex(
+          (p) => p.id === productId
+        );
+
+        if (productIndex !== -1) {
+          const productName = currentProducts[productIndex].name;
+          // Simple confirmation message display
+          if (
+            window.confirm(
+              `តើអ្នកពិតជាចង់លុបផលិតផល '${productName}' មែនទេ? (លេខកូដ: ${productId})`
+            )
+          ) {
+            currentProducts.splice(productIndex, 1);
+            renderProducts(currentStoreId);
+            showMessage(
+              `ផលិតផល '${productName}' ត្រូវបានលុបដោយជោគជ័យ។`,
+              "success"
+            );
+          }
+        } else {
+          showMessage(`រកមិនឃើញផលិតផលដែលមានលេខកូដ ${productId} ទេ។`, "error");
+        }
+      }
+
+      // --- Modal/Form Logic ---
+
+      /**
+       * Shows the product modal for adding or editing.
+       * @param {'add'|'edit'} mode - Form mode.
+       * @param {number} [productId] - Product ID if editing.
+       */
+      function showProductModal(mode, productId = null) {
+        const modal = document.getElementById("product-modal");
+        const title = document.getElementById("modal-title");
+        const submitBtn = document.getElementById("modal-submit-btn");
+        const formId = document.getElementById("product-id");
+        const formName = document.getElementById("product-name");
+        const formPrice = document.getElementById("product-price");
+        const formStock = document.getElementById("product-stock");
+
+        formId.value = "";
+        formName.value = "";
+        formPrice.value = "";
+        formStock.value = "";
+
+        if (mode === "add") {
+          title.textContent = "បន្ថែមផលិតផលថ្មី";
+          submitBtn.textContent = "បន្ថែម";
+        } else if (mode === "edit" && productId !== null) {
+          const product = mockProducts[currentStoreId].find(
+            (p) => p.id === productId
+          );
+          if (product) {
+            title.textContent = "កែប្រែផលិតផល";
+            submitBtn.textContent = "រក្សាទុកការកែប្រែ";
+            formId.value = product.id;
+            formName.value = product.name;
+            formPrice.value = product.price;
+            formStock.value = product.stock;
+          }
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      /**
+       * Hides the product modal.
+       */
+      function hideProductModal() {
+        const modal = document.getElementById("product-modal");
+        modal.classList.remove("flex");
+        modal.classList.add("hidden");
+      }
+
+      /**
+       * Handles the form submission for adding/editing a product (simulated).
+       * @param {Event} event - The form submission event.
+       */
+      function handleProductFormSubmit(event) {
+        event.preventDefault();
+        if (!currentStoreId) {
+          showMessage("សូមជ្រើសរើសហាងជាមុនសិន។", "error");
+          return;
+        }
+
+        const productIdInput = document.getElementById("product-id").value;
+        const name = document.getElementById("product-name").value;
+        const price = parseFloat(
+          document.getElementById("product-price").value
+        );
+        const stock = parseInt(
+          document.getElementById("product-stock").value,
+          10
+        );
+
+        let message = "";
+        const currentProducts = mockProducts[currentStoreId];
+
+        if (productIdInput) {
+          // Edit Mode
+          const product = currentProducts.find(
+            (p) => p.id === parseInt(productIdInput, 10)
+          );
+          if (product) {
+            product.name = name;
+            product.price = price;
+            product.stock = stock;
+            message = `ផលិតផល '${name}' ត្រូវបានកែប្រែដោយជោគជ័យ។`;
+          }
+        } else {
+          // Add Mode
+          const newId = Math.max(1, ...currentProducts.map((p) => p.id)) + 1;
+          currentProducts.push({
+            id: newId,
+            name: name,
+            price: price,
+            stock: stock,
+          });
+          message = `ផលិតផល '${name}' ត្រូវបានបន្ថែមដោយជោគជ័យ។ (លេខកូដ: ${newId})`;
+        }
+
+        hideProductModal();
+        renderProducts(currentStoreId);
+        showMessage(message, "success");
+      }
+
+      // --- Initialization ---
+
+      window.onload = function () {
+        // Initialize the store list
+        renderStoreList();
+
+        // Optionally auto-select the first store
+        if (mockStores.length > 0) {
+          selectStore(mockStores[0].id);
+        }
+      };
+    </script>
+  </body>
+</html>

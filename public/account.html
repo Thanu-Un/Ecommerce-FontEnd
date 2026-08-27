@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Tailwind CSS Project</title>
+
+    <link href="output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!--Start of  header section -->
+    <header class="border-b border-gray-200">
+      <div class="container mx-auto py-3 flex items-center justify-between">
+        <!-- logo -->
+        <a href="#" class="text-3xl font-bold tracking-widest text-gray-800">
+          <img src="../image/logoRaf.png" class="w-32" alt="" />
+        </a>
+
+        <div class="flex max-w-lg items-center relative">
+          <span class="absolute text-lg text-gray-700">
+            <i class="fas fa-search"></i>
+          </span>
+          <input
+            type="text"
+            placeholder="search"
+            class="w-full px-9 py-2 border border-red-300 border-r-0 focus:outline-none rounded"
+          />
+          <button
+            class="px-6 py-2 bg-red-500 text-white font-semibold rounded hover:bg-red-600 transition duration-150"
+          >
+            Search
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-6 gap-3">
+          <a
+            href="#"
+            class="text-gray-600 hover:text-red-500 flex flex-col items-center relative"
+          >
+            <div class="text-2xl">
+              <i class="fa fa-heart"></i>
+            </div>
+
+            <span class="text-xs">Wish List</span>
+            <span
+              class="absolute top-0 right-0 bg-red-500 w-5 h-5 text-white text-xs rounded-full flex items-center justify-center ring-white"
+              >8</span
+            >
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-red-500 flex flex-col items-center relative"
+          >
+            <div class="text-2xl">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <span class="text-xs">Card</span>
+            <span
+              class="absolute top-0 right-0 bg-red-500 w-5 h-5 text-white text-xs rounded-full flex items-center justify-center ring-white"
+              >8</span
+            >
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-red-500 flex flex-col items-center relative"
+          >
+            <div class="text-2xl">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <span class="text-xs">Account</span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- End of header section -->
+
+    <!-- Start of Navbar section -->
+
+    <nav class="bg-amber-950">
+      <div class="container mx-auto flex items-center">
+        <!-- category -->
+        <div
+          class="bg-red-600 text-white px-6 py-4 cursor-pointer relative group"
+        >
+          <span><i class="fa-solid fa-bars"></i></span>
+          <span>All categories</span>
+          <!--   sub category -->
+
+          <div
+            class="absolute w-full bg-white left-0 top-full shadow-md py-3 hidden group-hover:block"
+          >
+            <a
+              href="view.html"
+              class="text-pink-300 flex items-center justify-center gap-3 px-6 py-2"
+            >
+              <span class="object-contain"
+                ><i class="fa-solid fa-shoe-prints"></i
+              ></span>
+              <span class="text-blue-300 ml-6">Shoes</span>
+            </a>
+            <a
+              href="view.html"
+              class="text-pink-300 flex items-center justify-center gap-3 px-6 py-2"
+            >
+              <span class="object-contain"
+                ><i class="fa-solid fa-person"></i
+              ></span>
+              <span class="text-blue-300 ml-6">Man</span>
+            </a>
+            <a
+              href="view.html"
+              class="text-pink-300 flex items-center justify-center gap-3 px-6 py-2"
+            >
+              <span class="object-contain"
+                ><i class="fa-solid fa-person-dress"></i
+              ></span>
+              <span class="text-blue-300 ml-6">Woman</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- all list -->
+        <div class="flex items-center justify-between flex-grow pl-12">
+          <div class="flex items-center space-x-6 text-gray-300">
+            <a href="#" class="hover:text-white">Home</a>
+            <a href="shop.html" class="hover:text-white">Shop</a>
+            <a href="" class="hover:text-white">Page</a>
+            <a href="" class="hover:text-white">Contact</a>
+          </div>
+          <a href="" class="flex items-center text-gray-300 gap-3">
+            <span>
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <div>Call: +855 96 573 499 6</div>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <!-- start breakcump -->
+    <div class="container mx-auto flex items-center py-4 gap-2 cursor-pointer">
+      <a href="index.html" class="text-red-500 text-base">
+        <i class="fas fa-home"></i>
+      </a>
+      <span><i class="fa-solid fa-chevron-right"></i></span>
+      <span>Account</span>
+    </div>
+    <!-- end breakcump -->
+
+    <!-- profile wrapper -->
+
+    <div class="container grid grid-cols-12 mx-auto mt-4 gap-6 pt-4 pb-16">
+      <!-- sidebar -->
+      <div class="col-span-3">
+        <!-- account -->
+        <div class="flex px-3 py-4 shadow items-center gap-4">
+          <div class="flex-shring-0">
+            <img
+              src="../image/Profile168.png"
+              alt=""
+              class="w-14 h-14 rounded-full border border-gray- p-1 object-cover"
+            />
+          </div>
+          <div class="flex flex-col mr-0">
+            <p class="text-red-400">Hello,</p>
+            <h3 class="text-red-500 font-medium">Thanutheb</h3>
+          </div>
+        </div>
+
+        <!-- profile link -->
+        <div
+          class="divide-y divide-gray-400 space-y-4 p-5 bg-white shadow mt-4"
+        >
+          <!-- single profile -->
+          <div class="space-y-1 pl-8 pb-4">
+            <a href="" class="relative text-red-500 block">
+              <span class="absolute -left-8 top-0 text-base"
+                ><i class="fas fa-address-card"></i
+              ></span>
+              Management</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Profile Info</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Manage Account</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Manage Address</a
+            >
+          </div>
+          <!-- single profile -->
+          <div class="space-y-1 pl-8 pb-4">
+            <a href="" class="relative text-red-500 block">
+              <span class="absolute -left-8 top-0 text-base"
+                ><i class="fas fa-address-card"></i
+              ></span>
+              Management</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Profile Info</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Manage Account</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Manage Address</a
+            >
+          </div>
+
+          <div class="space-y-1 pl-8 pb-4">
+            <a href="" class="relative text-red-500 block">
+              <span class="absolute -left-8 top-0 text-base"
+                ><i class="fas fa-address-card"></i
+              ></span>
+              Management</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Profile Info</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Manage Account</a
+            >
+            <a href="" class="relative hover:text-red-500 block">
+              Manage Address</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- sidebar end -->
+
+      <!-- profile info -->
+      <div class="col-span-9 grid grid-cols-3 gap-4">
+        <!-- single cart -->
+        <div class="bg-white shadow rounded px-4 pt-6 pb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold capitalize">personal profile</h3>
+            <a href="" class="text-red-500 text-sm capitalize">edit</a>
+          </div>
+        </div>
+      </div>
+      <!-- profile info end -->
+    </div>
+    <!-- profile wrapper -->
+
+    <!-- End of Navbar section -->
+
+    <!-- login -->
+
+    <!-- end of login -->
+
+    <!-- footer -->
+
+    <div class="container mb-5 grid grid-cols-4 mx-auto gap-3 bg-white">
+      <div class="col-span-1">
+        <div class="mb-2">
+          <img src="../image/logoRaf.png" class="w-33" alt="" />
+          <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Totam fuga
+            culpa atque molestias officia sed.
+          </p>
+          <span class="gap-2">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-linkedin"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="col-span-3">
+        <!-- product grid -->
+
+        <div class="grid grid-cols-4 gap-3 ml-auto">
+          <!-- single product -->
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="uppercase text-gray-500">solution</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Analytice</li>
+              <li>Commerce</li>
+              <li>Insights</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- last footer -->
+    <div class="w-full bg-amber-900 flex items-center justify-center py-4">
+      <a href="" class="text-2xl text-white">@Thanutheb - All Right Reserved</a>
+    </div>
+    <!-- footer -->
+  </body>
+</html>
